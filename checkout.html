@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Checkout - Timups Cameroon</title>
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <style>
+    .checkout_section { padding: 60px 0; background: #f8f9fa; min-height: 80vh; }
+    .checkout_form { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .form_section_title { font-size: 1.3rem; font-weight: 700; margin: 30px 0 20px 0; color: #0a6e3f; border-bottom: 2px solid #0a6e3f; padding-bottom: 10px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { font-weight: 600; margin-bottom: 8px; display: block; }
+    .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .payment_method_group { margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 8px; }
+    .payment_option { margin: 15px 0; }
+    .payment_option input[type="radio"] { margin-right: 10px; cursor: pointer; }
+    .payment_option label { cursor: pointer; font-weight: 600; }
+    .payment_details { display: none; background: white; padding: 20px; margin-top: 15px; border-radius: 6px; border: 1px solid #ddd; }
+    .payment_details.active { display: block; }
+    .order_summary { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: sticky; top: 20px; }
+    .summary_item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .summary_total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; color: #0a6e3f; margin-top: 15px; padding-top: 15px; }
+    .place_order_btn { width: 100%; background: #0a6e3f; color: white; padding: 15px; border: none; border-radius: 6px; font-size: 1.1rem; cursor: pointer; margin-top: 20px; font-weight: 700; }
+    .place_order_btn:hover { background: #084e28; }
+    
+    /* Touch-friendly improvements */
+    input[type="radio"], input[type="checkbox"] {
+      cursor: pointer;
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+    }
+    
+    .payment_option label {
+      display: flex;
+      align-items: center;
+      padding: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    
+    @media (max-width: 768px) {
+      .checkout_section { padding: 40px 0; }
+      .checkout_form { padding: 20px; }
+      .form_section_title { font-size: 1.1rem; margin: 20px 0 15px 0; }
+      .form-row { gap: 15px; }
+      .order_summary { position: static; margin-top: 30px; padding: 20px; }
+    }
+    
+    @media (max-width: 480px) {
+      .checkout_section { padding: 20px 0; }
+      .checkout_form { padding: 15px; border-radius: 6px; }
+      .form_section_title { font-size: 1rem; margin: 15px 0 12px 0; padding-bottom: 8px; }
+      .form-row { grid-template-columns: 1fr; gap: 12px; }
+      .form-group label { font-size: 12px; }
+      .form-group input, .form-group select { padding: 10px; font-size: 12px; }
+      .payment_method_group { padding: 15px; margin: 15px 0; }
+      .payment_option { margin: 12px 0; }
+      .payment_option label { font-size: 13px; }
+      .payment_details { padding: 15px; margin-top: 10px; }
+      .order_summary { padding: 15px; }
+      .summary_item { padding: 8px 0; font-size: 13px; }
+      .summary_total { font-size: 1rem; }
+      .place_order_btn { padding: 12px; font-size: 13px; margin-top: 15px; }
+    }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <header class="header_section">
+      <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html"><span>Timups Cameroon</span></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class=""></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="watches.html">Watches</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="user_option-box">
+              <a href="cart.html" title="Shopping Cart">
+                <i class="fa fa-cart-plus" aria-hidden="true"></i>
+                <span id="cartCount" class="cart-count">0</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="checkout_section">
+    <div class="container">
+      <h2 style="margin-bottom: 40px;">Checkout</h2>
+      <div class="row">
+        <div class="col-md-8">
+          <form class="checkout_form" id="checkoutForm">
+            
+            <!-- Delivery Information -->
+            <div class="form_section_title"><i class="fa fa-map-marker"></i> Delivery Address</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="fullName" required>
+              </div>
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="email" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+237..." required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City *</label>
+                <select id="city" required>
+                  <option value="">Select City</option>
+                  <option value="Yaoundé">Yaoundé</option>
+                  <option value="Douala">Douala</option>
+                  <option value="Bamenda">Bamenda</option>
+                  <option value="Bafoussam">Bafoussam</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Postal Code</label>
+                <input type="text" id="postal">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Address *</label>
+              <input type="text" id="address" placeholder="Street address" required>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="form_section_title"><i class="fa fa-credit-card"></i> Payment Method</div>
+            <div class="payment_method_group">
+              <div class="payment_option">
+                <input type="radio" id="mobileMoneyPayment" name="paymentMethod" value="mobile" checked>
+                <label for="mobileMoneyPayment">Mobile Money (MTN, Orange)</label>
+              </div>
+              <div id="mobileMoneyDetails" class="payment_details active">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Provider *</label>
+                    <select id="mobileProvider" required>
+                      <option value="">Select Provider</option>
+                      <option value="MTN">MTN Cameroon</option>
+                      <option value="Orange">Orange Cameroon</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="mobilePhone" placeholder="+237..." required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="payment_option">
+                <input type="radio" id="bankPayment" name="paymentMethod" value="bank">
+                <label for="bankPayment">Bank Transfer</label>
+              </div>
+              <div id="bankDetails" class="payment_details">
+                <p><strong>Bank Account Details (to be provided after order confirmation)</strong></p>
+                <p>You'll receive bank transfer details via email within 1 hour</p>
+              </div>
+
+              <div class="payment_option">
+                <input type="radio" id="cashPayment" name="paymentMethod" value="cash">
+                <label for="cashPayment">Cash on Delivery</label>
+              </div>
+              <div id="cashDetails" class="payment_details">
+                <p>Pay when your order arrives at your location</p>
+                <p>Available for Yaoundé and Douala only</p>
+              </div>
+
+              <div class="payment_option">
+                <input type="radio" id="cardPayment" name="paymentMethod" value="card">
+                <label for="cardPayment">Debit/Credit Card</label>
+              </div>
+              <div id="cardDetails" class="payment_details">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Card Holder Name *</label>
+                    <input type="text" id="cardName">
+                  </div>
+                  <div class="form-group">
+                    <label>Card Number *</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Expiry Date *</label>
+                    <input type="text" id="cardExpiry" placeholder="MM/YY">
+                  </div>
+                  <div class="form-group">
+                    <label>CVV *</label>
+                    <input type="text" id="cardCVV" placeholder="123">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+              <input type="checkbox" id="termsCheck" required>
+              <label for="termsCheck">I agree to the terms and conditions and privacy policy</label>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-md-4">
+          <div class="order_summary">
+            <h4 style="margin-bottom: 20px;">Order Summary</h4>
+            <div id="orderItems"></div>
+            <div class="summary_item">
+              <span>Subtotal:</span>
+              <span id="summarySubtotal">0 XAF</span>
+            </div>
+            <div class="summary_item">
+              <span>Shipping:</span>
+              <span id="summaryShipping">2,000 XAF</span>
+            </div>
+            <div class="summary_item">
+              <span>Tax:</span>
+              <span id="summaryTax">0 XAF</span>
+            </div>
+            <div class="summary_total">
+              <span>Total Amount:</span>
+              <span id="summaryTotal">0 XAF</span>
+            </div>
+            <button type="button" class="place_order_btn" id="placeOrderBtn">Place Order</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-3 footer-col">
+          <div class="footer_detail">
+            <h4>About Timups</h4>
+            <p>Trusted online watches store in Cameroon.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer-col">
+          <div class="footer_contact">
+            <h4>Contact</h4>
+            <p><i class="fa fa-phone"></i> +237 657 743 021</p>
+            <p><i class="fa fa-envelope"></i> 237techsquad@gmail.com</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>&copy; <span id="displayYear"></span> Timups Cameroon. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="js/custom.js"></script>
+  <script>
+    const SHIPPING_COST = 2000;
+
+    // Payment method tabs
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        document.querySelectorAll('.payment_details').forEach(detail => detail.classList.remove('active'));
+        if (this.value === 'mobile') document.getElementById('mobileMoneyDetails').classList.add('active');
+        else if (this.value === 'bank') document.getElementById('bankDetails').classList.add('active');
+        else if (this.value === 'cash') document.getElementById('cashDetails').classList.add('active');
+        else if (this.value === 'card') document.getElementById('cardDetails').classList.add('active');
+      });
+    });
+
+    function loadOrderSummary() {
+      var cart = JSON.parse(localStorage.getItem('timupsCart')) || [];
+      var orderItems = document.getElementById('orderItems');
+      var subtotal = 0;
+
+      orderItems.innerHTML = cart.map(item => {
+        var itemTotal = item.price * item.quantity;
+        subtotal += itemTotal;
+        return '<div class="summary_item"><span>' + item.name + ' x' + item.quantity + '</span><span>' + itemTotal.toLocaleString() + ' XAF</span></div>';
+      }).join('');
+
+      var total = subtotal + SHIPPING_COST;
+      document.getElementById('summarySubtotal').textContent = subtotal.toLocaleString() + ' XAF';
+      document.getElementById('summaryShipping').textContent = SHIPPING_COST.toLocaleString() + ' XAF';
+      document.getElementById('summaryTotal').textContent = total.toLocaleString() + ' XAF';
+      updateCartCount();
+
+      document.getElementById('placeOrderBtn').addEventListener('click', function() {
+        if (document.getElementById('checkoutForm').checkValidity()) {
+          var order = {
+            id: 'ORD-' + Date.now(),
+            customer: document.getElementById('fullName').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value,
+            address: document.getElementById('address').value,
+            city: document.getElementById('city').value,
+            items: cart,
+            total: total,
+            paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
+            orderDate: new Date().toLocaleString()
+          };
+
+          localStorage.setItem('timupsLastOrder', JSON.stringify(order));
+          localStorage.removeItem('timupsCart');
+          alert('Order placed successfully! Order ID: ' + order.id + '\n\nThank you for your purchase!');
+          window.location.href = 'order-confirmation.html?orderId=' + order.id;
+        }
+      });
+    }
+
+    function updateCartCount() {
+      var cart = JSON.parse(localStorage.getItem('timupsCart')) || [];
+      var total = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = total;
+    }
+
+    loadOrderSummary();
+  </script>
+</body>
+</html>

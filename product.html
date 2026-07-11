@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="keywords" content="" />
+  <meta name="description" content="" />
+  <meta name="author" content="" />
+  <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+  <title>Product Details - Timups Cameroon</title>
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <style>
+    .product_detail_section { padding: 60px 0; }
+    .product_image_box { text-align: center; margin-bottom: 30px; }
+    .product_image_box img { max-width: 100%; height: auto; border-radius: 12px; }
+    .product_info_box h2 { font-size: 2rem; font-weight: 700; margin-bottom: 15px; }
+    .product_info_box .rating { margin: 10px 0; color: #ffc107; }
+    .product_info_box .price { font-size: 1.8rem; color: #0a6e3f; font-weight: 700; margin: 15px 0; }
+    .product_info_box .description { color: #555; line-height: 1.8; margin: 20px 0; }
+    .product_info_box .stock { margin: 15px 0; }
+    .qty-selector { display: flex; align-items: center; margin: 20px 0; gap: 10px; }
+    .qty-selector button { background: #f3f3f3; border: 1px solid #ddd; padding: 8px 12px; cursor: pointer; }
+    .qty-selector input { width: 60px; text-align: center; padding: 8px; border: 1px solid #ddd; }
+    .add_to_cart_btn { background: #0a6e3f; color: white; padding: 12px 30px; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; margin: 20px 0; }
+    .add_to_cart_btn:hover { background: #084e28; }
+    .product_features { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 30px 0; }
+    .feature_list li { padding: 8px 0; border-bottom: 1px solid #ddd; }
+    
+    @media (max-width: 768px) {
+      .product_detail_section { padding: 40px 0; }
+      .product_image_box { margin-bottom: 20px; }
+      .product_info_box h2 { font-size: 1.5rem; }
+      .product_info_box .price { font-size: 1.4rem; }
+      .product_features { padding: 15px; margin: 20px 0; }
+    }
+    
+    @media (max-width: 480px) {
+      .product_detail_section { padding: 20px 0; }
+      .product_info_box h2 { font-size: 1.3rem; margin-bottom: 10px; }
+      .product_info_box .rating { font-size: 14px; }
+      .product_info_box .price { font-size: 1.2rem; margin: 10px 0; }
+      .product_info_box .description { font-size: 13px; margin: 15px 0; line-height: 1.6; }
+      .qty-selector { gap: 8px; margin: 15px 0; }
+      .qty-selector button { padding: 6px 10px; font-size: 12px; }
+      .qty-selector input { width: 50px; font-size: 12px; }
+      .add_to_cart_btn { padding: 10px 20px; font-size: 13px; margin: 15px 0; width: 100%; }
+      .product_features { padding: 12px; margin: 15px 0; }
+      .feature_list { padding-left: 15px; }
+      .feature_list li { font-size: 12px; padding: 6px 0; }
+    }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <header class="header_section">
+      <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html">
+            <span>Timups Cameroon</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class=""></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="watches.html">Watches</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact Us</a>
+              </li>
+            </ul>
+            <div class="user_option-box">
+              <a href="cart.html" title="Shopping Cart">
+                <i class="fa fa-cart-plus" aria-hidden="true"></i>
+                <span id="cartCount" class="cart-count">0</span>
+              </a>
+              <a href="javascript:void(0)" title="Search">
+                <i class="fa fa-search" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="product_detail_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="product_image_box">
+            <img id="productImage" src="images/w1.png" alt="Product">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="product_info_box">
+            <h2 id="productName">Watch Name</h2>
+            <div class="rating">
+              <i class="fa fa-star" style="color: #ffc107;"></i>
+              <i class="fa fa-star" style="color: #ffc107;"></i>
+              <i class="fa fa-star" style="color: #ffc107;"></i>
+              <i class="fa fa-star" style="color: #ffc107;"></i>
+              <i class="fa fa-star-half-o" style="color: #ffc107;"></i>
+              <span>(245 reviews)</span>
+            </div>
+            <div class="price" id="productPrice">25,000 XAF</div>
+            <p class="stock" id="productStock">In Stock</p>
+            <p class="description" id="productDescription">Premium quality watch description goes here.</p>
+            
+            <div class="qty-selector">
+              <label>Quantity:</label>
+              <button id="decreaseQty" type="button">-</button>
+              <input type="number" id="quantity" value="1" min="1" max="10">
+              <button id="increaseQty" type="button">+</button>
+            </div>
+
+            <button class="add_to_cart_btn" id="addToCartBtn">Add to Cart</button>
+
+            <div class="product_features">
+              <h5>Key Features</h5>
+              <ul class="feature_list" id="featuresList">
+                <li>Water Resistant</li>
+                <li>Long Battery Life</li>
+                <li>Bluetooth Enabled</li>
+                <li>Health Tracking</li>
+              </ul>
+            </div>
+
+            <div class="shipping_info" style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin-top: 20px;">
+              <h5>Shipping & Delivery</h5>
+              <p><i class="fa fa-truck"></i> Fast delivery to Yaoundé, Douala, and other cities</p>
+              <p><i class="fa fa-shield"></i> Secure payment options</p>
+              <p><i class="fa fa-undo"></i> 7-day money-back guarantee</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-3 footer-col">
+          <div class="footer_detail">
+            <h4>About Timups</h4>
+            <p>A trusted Cameroonian-focused online store for stylish, practical watches that fit everyday life and local budgets.</p>
+            <div class="footer_social">
+              <a href=""><i class="fa fa-facebook" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-twitter" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-linkedin" aria-hidden="true"></i></a>
+              <a href=""><i class="fa fa-instagram" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer-col">
+          <div class="footer_contact">
+            <h4>Reach us</h4>
+            <div class="contact_link_box">
+              <a href=""><i class="fa fa-phone" aria-hidden="true"></i><span>+237 657 743 021</span></a>
+              <a href=""><i class="fa fa-envelope" aria-hidden="true"></i><span>237techsquad@gmail.com</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer-col">
+          <div class="footer_contact">
+            <h4>Quick Links</h4>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="watches.html">Shop</a></p>
+            <p><a href="contact.html">Support</a></p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer-col">
+          <div class="footer_contact">
+            <h4>Newsletter</h4>
+            <form action="#">
+              <input type="text" placeholder="Enter email" />
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>&copy; <span id="displayYear"></span> Timups Cameroon. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script>
+    // Product catalog with realistic Cameroon prices
+    var products = {
+      1: { name: "Urban Executive", price: 45000, image: "images/w1.png", description: "Premium stainless steel watch with leather strap", features: ["Water Resistant (50m)", "Quartz Movement", "Date Display", "Durable Design"] },
+      2: { name: "Daily Fitness Tracker", price: 28000, image: "images/w2.png", description: "Smart watch with health tracking", features: ["Heart Rate Monitor", "Step Counter", "Sleep Tracking", "7-day Battery"] },
+      3: { name: "Sport Pro", price: 35000, image: "images/w3.png", description: "Athletic watch for sports enthusiasts", features: ["Chronograph", "Water Resistant (100m)", "Stopwatch", "Durable Band"] },
+      4: { name: "Classic Family", price: 32000, image: "images/w4.png", description: "Timeless design for all occasions", features: ["Analog Display", "Comfortable Band", "Date Window", "Affordable Quality"] }
+    };
+
+    var productId = new URLSearchParams(window.location.search).get('id') || 1;
+    var product = products[productId];
+
+    if (product) {
+      document.getElementById('productName').textContent = product.name;
+      document.getElementById('productPrice').textContent = product.price.toLocaleString() + ' XAF';
+      document.getElementById('productImage').src = product.image;
+      document.getElementById('productDescription').textContent = product.description;
+      var featuresList = document.getElementById('featuresList');
+      featuresList.innerHTML = product.features.map(f => '<li>' + f + '</li>').join('');
+    }
+
+    document.getElementById('decreaseQty').addEventListener('click', function() {
+      var qty = document.getElementById('quantity');
+      if (qty.value > 1) qty.value = parseInt(qty.value) - 1;
+    });
+
+    document.getElementById('increaseQty').addEventListener('click', function() {
+      var qty = document.getElementById('quantity');
+      if (qty.value < 10) qty.value = parseInt(qty.value) + 1;
+    });
+
+    document.getElementById('addToCartBtn').addEventListener('click', function() {
+      var cart = JSON.parse(localStorage.getItem('timupsCart')) || [];
+      var qty = parseInt(document.getElementById('quantity').value);
+      var item = { id: productId, name: product.name, price: product.price, quantity: qty, image: product.image };
+      
+      var existing = cart.find(c => c.id == productId);
+      if (existing) {
+        existing.quantity += qty;
+      } else {
+        cart.push(item);
+      }
+      
+      localStorage.setItem('timupsCart', JSON.stringify(cart));
+      alert('Added to cart!');
+      updateCartCount();
+    });
+
+    function updateCartCount() {
+      var cart = JSON.parse(localStorage.getItem('timupsCart')) || [];
+      var total = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = total;
+    }
+
+    updateCartCount();
+  </script>
+</body>
+</html>

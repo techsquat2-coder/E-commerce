@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Order Confirmation - Timups Cameroon</title>
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+  <style>
+    .confirmation_section { padding: 60px 0; background: #f8f9fa; min-height: 80vh; }
+    .confirmation_container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+    .success_icon { font-size: 4rem; color: #0a6e3f; margin-bottom: 20px; }
+    .order_number { font-size: 1.8rem; font-weight: 700; color: #0a6e3f; margin: 20px 0; }
+    .order_details { background: #f8f9fa; padding: 30px; border-radius: 8px; margin: 30px 0; text-align: left; }
+    .detail_row { display: grid; grid-template-columns: 200px 1fr; margin: 15px 0; }
+    .detail_label { font-weight: 600; color: #555; }
+    .detail_value { color: #333; }
+    .items_section { margin: 30px 0; }
+    .item_table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    .item_table th { background: #0a6e3f; color: white; padding: 12px; text-align: left; }
+    .item_table td { padding: 12px; border-bottom: 1px solid #eee; }
+    .totals_section { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 20px; }
+    .total_row { display: flex; justify-content: flex-end; gap: 40px; margin: 10px 0; }
+    .total_row.grand_total { font-weight: 700; font-size: 1.2rem; color: #0a6e3f; margin-top: 15px; }
+    .action_buttons { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .btn_primary { background: #0a6e3f; color: white; padding: 15px; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: 600; text-decoration: none; display: inline-block; }
+    .btn_primary:hover { background: #084e28; }
+    .btn_secondary { background: #6c757d; color: white; padding: 15px; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: 600; text-decoration: none; display: inline-block; }
+    .btn_secondary:hover { background: #5a6268; }
+    .shipping_info { background: #e8f5e9; padding: 20px; border-radius: 8px; border-left: 4px solid #0a6e3f; margin: 20px 0; }
+    .payment_info { background: #fff3cd; padding: 20px; border-radius: 8px; border-left: 4px solid #ffc107; margin: 20px 0; }
+    
+    /* Mobile-friendly table */
+    @media (max-width: 640px) {
+      .item_table {
+        display: block;
+        border: none;
+      }
+      
+      .item_table thead {
+        display: none;
+      }
+      
+      .item_table tbody {
+        display: block;
+      }
+      
+      .item_table tr {
+        display: block;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        padding: 12px;
+        background: white;
+      }
+      
+      .item_table td {
+        display: block;
+        text-align: right;
+        padding: 8px 0 !important;
+        border: none;
+      }
+      
+      .item_table td:before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        color: #0a6e3f;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .confirmation_section { padding: 40px 0; }
+      .confirmation_container { padding: 30px; }
+      .success_icon { font-size: 3rem; }
+      .order_number { font-size: 1.4rem; }
+      .order_details { padding: 20px; margin: 20px 0; }
+      .detail_row { grid-template-columns: 150px 1fr; }
+      .action_buttons { grid-template-columns: 1fr; gap: 10px; }
+    }
+    
+    @media (max-width: 480px) {
+      .confirmation_section { padding: 20px 0; }
+      .confirmation_container { padding: 20px; border-radius: 8px; }
+      .success_icon { font-size: 2.5rem; margin-bottom: 15px; }
+      .order_number { font-size: 1.2rem; margin: 15px 0; }
+      .order_details { padding: 15px; margin: 15px 0; border-radius: 6px; }
+      .detail_row { grid-template-columns: 90px 1fr; margin: 12px 0; gap: 10px; }
+      .detail_label { font-size: 12px; }
+      .detail_value { font-size: 13px; }
+      .items_section { margin: 20px 0; }
+      .item_table { font-size: 12px; }
+      .item_table th, .item_table td { padding: 8px; }
+      .totals_section { padding: 15px; margin-top: 15px; }
+      .total_row { gap: 15px; font-size: 12px; }
+      .total_row.grand_total { font-size: 1rem; }
+      .action_buttons { margin-top: 20px; gap: 8px; }
+      .btn_primary, .btn_secondary { padding: 12px; font-size: 12px; }
+      .shipping_info, .payment_info { padding: 15px; margin: 15px 0; font-size: 12px; }
+    }
+  </style>
+</head>
+
+<body class="sub_page">
+  <div class="hero_area">
+    <header class="header_section">
+      <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg custom_nav-container">
+          <a class="navbar-brand" href="index.html"><span>Timups Cameroon</span></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+            <span class=""></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="watches.html">Watches</a></li>
+              <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+            </ul>
+            <div class="user_option-box">
+              <a href="cart.html" title="Shopping Cart">
+                <i class="fa fa-cart-plus" aria-hidden="true"></i>
+                <span id="cartCount" class="cart-count">0</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="confirmation_section">
+    <div class="container">
+      <div class="confirmation_container">
+        <div class="success_icon">
+          <i class="fa fa-check-circle"></i>
+        </div>
+        <h2>Order Confirmed!</h2>
+        <p style="font-size: 1.1rem; color: #666; margin-bottom: 20px;">Thank you for your purchase from Timups Cameroon</p>
+        <div class="order_number" id="orderNumber">Order #ORD-00000000000</div>
+
+        <div class="order_details">
+          <div class="detail_row">
+            <span class="detail_label">Order Date:</span>
+            <span class="detail_value" id="orderDate">-</span>
+          </div>
+          <div class="detail_row">
+            <span class="detail_label">Customer Name:</span>
+            <span class="detail_value" id="customerName">-</span>
+          </div>
+          <div class="detail_row">
+            <span class="detail_label">Email Address:</span>
+            <span class="detail_value" id="customerEmail">-</span>
+          </div>
+          <div class="detail_row">
+            <span class="detail_label">Phone Number:</span>
+            <span class="detail_value" id="customerPhone">-</span>
+          </div>
+          <div class="detail_row">
+            <span class="detail_label">Delivery City:</span>
+            <span class="detail_value" id="deliveryCity">-</span>
+          </div>
+          <div class="detail_row">
+            <span class="detail_label">Full Address:</span>
+            <span class="detail_value" id="deliveryAddress">-</span>
+          </div>
+        </div>
+
+        <div class="items_section">
+          <h4 style="text-align: left; margin-bottom: 15px;">Order Items</h4>
+          <table class="item_table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="orderItemsTable">
+            </tbody>
+          </table>
+
+          <div class="totals_section">
+            <div class="total_row">
+              <span>Subtotal:</span>
+              <span id="totalSubtotal">0 XAF</span>
+            </div>
+            <div class="total_row">
+              <span>Shipping (Cameroon):</span>
+              <span id="totalShipping">2,000 XAF</span>
+            </div>
+            <div class="total_row">
+              <span>Tax:</span>
+              <span id="totalTax">0 XAF</span>
+            </div>
+            <div class="total_row grand_total">
+              <span>TOTAL AMOUNT:</span>
+              <span id="totalAmount">0 XAF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment_info">
+          <strong><i class="fa fa-info-circle"></i> Payment Method</strong><br>
+          <span id="paymentMethodInfo">-</span>
+        </div>
+
+        <div class="shipping_info">
+          <strong><i class="fa fa-truck"></i> Delivery Information</strong><br>
+          Expected delivery time: 3-5 business days<br>
+          You will receive tracking information via email shortly.
+        </div>
+
+        <div class="action_buttons">
+          <a href="watches.html" class="btn_secondary">Continue Shopping</a>
+          <a href="index.html" class="btn_primary">Return to Home</a>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid #ddd; text-align: center; color: #666;">
+          <p>A confirmation email has been sent to <span id="confirmEmail" style="font-weight: 600;">your email address</span></p>
+          <p>If you have any questions, contact us at +237 657 743 021 or 237techsquad@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-lg-3 footer-col">
+          <div class="footer_detail">
+            <h4>About Timups</h4>
+            <p>Trusted online watches store in Cameroon.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 footer-col">
+          <div class="footer_contact">
+            <h4>Contact</h4>
+            <p><i class="fa fa-phone"></i> +237 657 743 021</p>
+            <p><i class="fa fa-envelope"></i> 237techsquad@gmail.com</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-info">
+        <p>&copy; <span id="displayYear"></span> Timups Cameroon. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script src="js/custom.js"></script>
+  <script>
+    function loadOrderConfirmation() {
+      var order = JSON.parse(localStorage.getItem('timupsLastOrder')) || {};
+
+      document.getElementById('orderNumber').textContent = 'Order #' + order.id;
+      document.getElementById('orderDate').textContent = order.orderDate || '-';
+      document.getElementById('customerName').textContent = order.customer || '-';
+      document.getElementById('customerEmail').textContent = order.email || '-';
+      document.getElementById('confirmEmail').textContent = order.email || 'your email address';
+      document.getElementById('customerPhone').textContent = order.phone || '-';
+      document.getElementById('deliveryCity').textContent = order.city || '-';
+      document.getElementById('deliveryAddress').textContent = order.address + ', ' + order.city || '-';
+
+      var paymentMethodMap = {
+        'mobile': 'Mobile Money (MTN/Orange)',
+        'bank': 'Bank Transfer',
+        'cash': 'Cash on Delivery',
+        'card': 'Credit/Debit Card'
+      };
+      document.getElementById('paymentMethodInfo').textContent = paymentMethodMap[order.paymentMethod] || order.paymentMethod;
+
+      var itemsTable = document.getElementById('orderItemsTable');
+      var subtotal = 0;
+
+      if (order.items && order.items.length > 0) {
+        itemsTable.innerHTML = order.items.map(item => {
+          var itemTotal = item.price * item.quantity;
+          subtotal += itemTotal;
+          return '<tr><td data-label="Product">' + item.name + '</td><td data-label="Quantity">' + item.quantity + '</td><td data-label="Price">' + item.price.toLocaleString() + ' XAF</td><td data-label="Subtotal">' + itemTotal.toLocaleString() + ' XAF</td></tr>';
+        }).join('');
+      }
+
+      var shippingCost = 2000;
+      var totalAmount = order.total || (subtotal + shippingCost);
+
+      document.getElementById('totalSubtotal').textContent = subtotal.toLocaleString() + ' XAF';
+      document.getElementById('totalShipping').textContent = shippingCost.toLocaleString() + ' XAF';
+      document.getElementById('totalAmount').textContent = totalAmount.toLocaleString() + ' XAF';
+
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      document.getElementById('cartCount').textContent = '0';
+    }
+
+    loadOrderConfirmation();
+  </script>
+</body>
+</html>
